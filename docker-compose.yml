@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: rolebase-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rolebase
+      POSTGRES_PASSWORD: rolebase
+      POSTGRES_DB: rolebase
+    ports:
+      - "5432:5432"
+    volumes:
+      - rolebase_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rolebase -d rolebase"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  rolebase_pgdata:
